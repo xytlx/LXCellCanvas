@@ -7,8 +7,8 @@ const hash=createHash('sha256').update(script).digest('base64');
 const output=read('src/index.html').replace('{{version}}',version)
   .replace('<!DOCTYPE html>',()=> '<!DOCTYPE html>\n<!--\n'+read('LICENSE')+'-->')
   .replace('{{styles}}',()=>read('src/style.css')).replace('{{hash}}',hash).replace('{{script}}',()=>script);
-const file=new URL('TableBridge.html',import.meta.url);
+const file=new URL('XytlxCellCanvas.html',import.meta.url);
 if (process.argv.includes('--check')) {
-  if (read('TableBridge.html')!==output) throw Error('Run node build.mjs to regenerate TableBridge.html');
+  if (read('XytlxCellCanvas.html')!==output) throw Error('Run node build.mjs to regenerate XytlxCellCanvas.html');
 } else fs.writeFileSync(file,output);
-console.log('TableBridge '+version+' · '+Buffer.byteLength(output)+' bytes');
+console.log('XytlxCellCanvas '+version+' · '+Buffer.byteLength(output)+' bytes');

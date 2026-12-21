@@ -2,9 +2,9 @@ const { chromium }=require('playwright');
 const path=require('node:path');
 const fs=require('node:fs');
 const {pathToFileURL}=require('node:url');
-const qa=path.resolve(process.env.TABLEBRIDGE_QA||'.qa');
+const qa=path.resolve(process.env.XYTLXCELLCANVAS_QA||'.qa');
 fs.mkdirSync(qa,{recursive:true});
-const file=path.resolve(process.argv[2]||'TableBridge.html');
+const file=path.resolve(process.argv[2]||'XytlxCellCanvas.html');
 async function start() {
   const browser=await chromium.launch({channel:process.env.TB_BROWSER||'msedge',headless:true,downloadsPath:qa,
     env:{...process.env,TEMP:qa,TMP:qa}});

@@ -1,6 +1,6 @@
 {
-  "name": "tablebridge",
-  "version": "0.1.0",
+  "name": "xytlxcellcanvas",
+  "version": "0.1.1",
   "private": true,
   "description": "Turn spreadsheet selections into editable Excalidraw elements offline",
   "type": "module",
