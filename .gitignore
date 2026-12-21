@@ -1,0 +1,11 @@
+.qa/
+node_modules/
+*.log
+*.zip
+.env*
+.DS_Store
+Thumbs.db
+*.excalidraw
+*.xlsx
+*.xls
+*.tsv

@@ -1,0 +1,15 @@
+{
+  "name": "tablebridge",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Turn spreadsheet selections into editable Excalidraw elements offline",
+  "type": "module",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test tests/core.test.mjs",
+    "browser": "node tests/browser.cjs",
+    "interop": "node tests/interop.cjs"
+  }
+}

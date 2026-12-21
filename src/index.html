@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{hash}}'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TableBridge · 表格转白板</title>
+<style>{{styles}}</style>
+</head>
+<body>
+<header><div class="top">
+  <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
+    <rect width="44" height="44" rx="12" fill="#125b54"/>
+    <path d="M9 14h26M14 14v18m16-18v18M10 30q12-20 24 0" stroke="white" stroke-width="3.3" stroke-linecap="round" fill="none"/>
+    <circle cx="31" cy="13.8" r="4.5" fill="#ffb367" stroke="#125b54" stroke-width="1.8"/>
+  </svg>
+  <h1>TableBridge</h1><span class="tagline">表格转白板</span>
+  <div class="spacer"></div>
+  <span class="local"><i data-icon="shield"></i>离线处理<span>，数据留在本机</span></span>
+  <button id="help" class="ghost"><i data-icon="help"></i>使用帮助</button>
+</div></header>
+<noscript>请用启用了 JavaScript 的 Edge 或 Chrome 打开这个文件。</noscript>
+<main>
+  <aside>
+    <section class="panel source">
+      <div class="line">
+        <h2>导入表格</h2>
+        <div class="spacer"></div>
+        <button class="link" id="sample"><i data-icon="book"></i>试用示例</button>
+      </div>
+      <button id="paste">
+        <i data-icon="clipboard"></i>
+        <span><strong>粘贴表格</strong><small>从 Excel / WPS 复制后粘贴</small></span>
+        <kbd>Ctrl V</kbd>
+      </button>
+    </section>
+    <section class="panel settings">
+      <div class="line">
+        <h2>表格样式</h2>
+        <div class="spacer"></div>
+        <button class="link" id="reset" title="恢复默认样式，保留表格内容"><i data-icon="reset"></i>重置样式</button>
+      </div>
+      <div class="row"><span>配色</span><span id="themeName"></span></div>
+      <div id="themes" role="group" aria-label="配色"></div>
+      <div class="row sizing">
+        <label for="colWidth">列宽</label><select aria-label="选择列" id="colIndex"></select>
+        <output for="colWidth" id="colPx"></output>
+      </div>
+      <input type="range" id="colWidth" min="80" max="400" step="2" value="160">
+      <div class="row sizing">
+        <label for="rowHeight">最小行高</label><select aria-label="选择行" id="rowIndex"></select>
+        <output for="rowHeight" id="rowPx"></output>
+      </div>
+      <input type="range" id="rowHeight" min="36" max="108" step="2" value="56">
+      <div class="two">
+        <label>表头行数<select id="headers"></select></label>
+        <label>字号<select id="font"></select></label>
+      </div>
+      <div class="row last">
+        <span>文字对齐</span>
+        <div id="alignment" role="group" aria-label="文字对齐">
+          <button aria-label="左对齐" title="左对齐" data-align="left"><i data-icon="left"></i></button>
+          <button aria-label="居中" title="居中" data-align="center"><i data-icon="center"></i></button>
+          <button aria-label="右对齐" title="右对齐" data-align="right"><i data-icon="right"></i></button>
+        </div>
+      </div>
+    </section>
+  </aside>
+  <article class="panel">
+    <div class="bar">
+      <h2>白板预览</h2>
+      <span id="source"></span>
+      <span id="stats" aria-live="polite"></span>
+      <div class="spacer"></div>
+      <button id="undo" class="ghost" title="撤销上次导入、清空或改字"><i data-icon="undo"></i>撤销</button>
+      <button id="clear" class="ghost"><i data-icon="trash"></i>清空</button>
+    </div>
+    <section class="board" aria-label="白板">
+      <div id="canvas" tabindex="0" aria-label="可滚动的表格预览，按回车编辑第一个单元格">
+        <div id="preview"></div>
+        <div id="empty" hidden>从 Excel 或 WPS 复制表格<br>回到这里按 Ctrl + V，或点「试用示例」</div>
+      </div>
+      <div class="tools">
+        <button id="zoomOut" title="缩小预览" aria-label="缩小预览"><i data-icon="minus"></i></button>
+        <button id="fit" title="适应窗口" aria-label="适应窗口"></button>
+        <button id="zoomIn" title="放大预览" aria-label="放大预览"><i data-icon="plus"></i></button>
+        <button id="expand" title="适应窗口" aria-label="适应窗口并居中"><i data-icon="fit"></i></button>
+      </div>
+      <div id="notice" role="status" aria-live="polite" hidden></div>
+    </section>
+    <div class="below">
+      <span id="objects"></span>
+      <button id="edit" class="link"><i data-icon="pen"></i>编辑单元格</button>
+    </div>
+    <div class="actions">
+      <button id="image" title="下载矢量图片，用于插入文档"><i data-icon="picture"></i>导出 SVG</button>
+      <button id="scene" title="下载可编辑的 .excalidraw 文件"><i data-icon="download"></i>下载白板文件</button>
+      <button id="copy" class="primary"><i data-icon="copy"></i>复制到 Excalidraw</button>
+    </div>
+  </article>
+</main>
+<footer><span>TableBridge &nbsp; v{{version}} · MIT</span><span>仅转换显示值，不计算公式</span></footer>
+<dialog id="guide" aria-labelledby="helpTitle">
+  <h2 id="helpTitle">把表格带到 Excalidraw</h2>
+  <ol>
+    <li>在 Excel 或 WPS 中选中单元格，按 Ctrl + C。回到本页按 Ctrl + V 即可替换预览。Mac 请用 ⌘ 键。</li>
+    <li>核对行列和合并表头，点击预览中的格子可以改字。只有富文本带有合并信息。纯文本按制表符分列，长文字会自动折行。</li>
+    <li>点「复制到 Excalidraw」，切到白板，单击画布空白处，按 Ctrl + V。双击文字即可编辑，框和文字可以分别移动。</li>
+  </ol>
+  <p>复制受限时，点「下载白板文件」，在 Excalidraw 新画布中打开 .excalidraw 文件。SVG 适合插图。文件保存在浏览器下载位置。</p>
+  <p>仅在本页内存中处理，不上传、不保存历史。清空后可撤销一次，关闭页面即清除。复制会覆盖系统剪贴板。每次限 300 行、60 列，最多 2,000 格。</p>
+  <button class="primary" id="close">知道了</button>
+</dialog>
+<dialog id="editor" aria-labelledby="editTitle">
+  <h2 id="editTitle">编辑单元格</h2>
+  <label>位置<select id="cellIndex"></select></label>
+  <label>文字<textarea rows="5" id="value" maxlength="5000" spellcheck="false"></textarea></label>
+  <p>回车换行。保存后可用「撤销」恢复原文。</p>
+  <div class="line"><div class="spacer"></div><button id="cancel">取消</button><button class="primary" id="save">保存</button></div>
+</dialog>
+<script type="module">{{script}}</script>
+</body>
+</html>
