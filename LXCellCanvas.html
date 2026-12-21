@@ -25,9 +25,9 @@ SOFTWARE.
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-Gq+i9q6Q28VJH02zEVpB1BV9o39r+l3SNna6OLw3tMQ='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-YqtvmaGHmQ9s4+BAmuQd5fLVeaCMofK+dLNsi3qFAhU='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>XytlxCellCanvas · 表格转白板</title>
+<title>LXCellCanvas · 表格转白板</title>
 <style>:root {
   color-scheme:light;
   --ink:#192f30; --muted:#56696c; --accent:#10695f; --hover:#0b534a;
@@ -210,7 +210,7 @@ textarea {resize:vertical}
     <path d="M9 14h26M14 14v18m16-18v18M10 30q12-20 24 0" stroke="white" stroke-width="3.3" stroke-linecap="round" fill="none"/>
     <circle cx="31" cy="13.8" r="4.5" fill="#ffb367" stroke="#125b54" stroke-width="1.8"/>
   </svg>
-  <h1>XytlxCellCanvas</h1><span class="tagline">表格转白板</span>
+  <h1>LXCellCanvas</h1><span class="tagline">表格转白板</span>
   <div class="spacer"></div>
   <span class="local"><i data-icon="shield"></i>离线处理<span>，数据留在本机</span></span>
   <button id="help" class="ghost"><i data-icon="help"></i>使用帮助</button>
@@ -295,7 +295,7 @@ textarea {resize:vertical}
     </div>
   </article>
 </main>
-<footer><span>XytlxCellCanvas &nbsp; v0.1.1 · MIT</span><span>仅转换显示值，不计算公式</span></footer>
+<footer><span>LXCellCanvas &nbsp; v0.1.2 · MIT</span><span>仅转换显示值，不计算公式</span></footer>
 <dialog id="guide" aria-labelledby="helpTitle">
   <h2 id="helpTitle">把表格带到 Excalidraw</h2>
   <ol>
@@ -771,7 +771,7 @@ $('copy').onclick=async()=>{
 function downloadFile(content,ext,mime){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([content],{type:mime}));
-  a.download='XytlxCellCanvas-'+new Date().toISOString().replace(/[-:.TZ]/g,'')+'.'+ext;
+  a.download='LXCellCanvas-'+new Date().toISOString().replace(/[-:.TZ]/g,'')+'.'+ext;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   notify('已请求下载，请在浏览器的下载列表查看 '+ext+' 文件。');

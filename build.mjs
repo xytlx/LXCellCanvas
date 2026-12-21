@@ -7,8 +7,8 @@ const hash=createHash('sha256').update(script).digest('base64');
 const output=read('src/index.html').replace('{{version}}',version)
   .replace('<!DOCTYPE html>',()=> '<!DOCTYPE html>\n<!--\n'+read('LICENSE')+'-->')
   .replace('{{styles}}',()=>read('src/style.css')).replace('{{hash}}',hash).replace('{{script}}',()=>script);
-const file=new URL('XytlxCellCanvas.html',import.meta.url);
+const file=new URL('LXCellCanvas.html',import.meta.url);
 if (process.argv.includes('--check')) {
-  if (read('XytlxCellCanvas.html')!==output) throw Error('Run node build.mjs to regenerate XytlxCellCanvas.html');
+  if (read('LXCellCanvas.html')!==output) throw Error('Run node build.mjs to regenerate LXCellCanvas.html');
 } else fs.writeFileSync(file,output);
-console.log('XytlxCellCanvas '+version+' · '+Buffer.byteLength(output)+' bytes');
+console.log('LXCellCanvas '+version+' · '+Buffer.byteLength(output)+' bytes');

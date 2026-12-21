@@ -1,15 +1,15 @@
-# XytlxCellCanvas · 表格转白板
+# LXCellCanvas · 表格转白板
 
-> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/XytlxCellCanvas/releases/latest)　原项目名为 TableBridge，0.1.1 起改用 XytlxCellCanvas。保留原有版权署名和历史版本以便追溯。
+> [权利与来源](RIGHTS.md) · [下载最新版](https://github.com/xytlx/LXCellCanvas/releases/latest)　原项目名为 TableBridge，0.1.1 版名为 XytlxCellCanvas，自 0.1.2 起改用 LXCellCanvas。保留原有版权署名和历史版本以便追溯。
 
 
 把 Excel、WPS 复制出来的表格变成 Excalidraw 中可单独编辑的文字和矩形。中文界面，断网可用，打开即有示例。
 
-**[打开 XytlxCellCanvas.html](XytlxCellCanvas.html)**　·　[测试记录](docs/testing.md)　·　[版本说明](CHANGELOG.md)　·　[MIT 许可](LICENSE)
+**[打开 LXCellCanvas.html](LXCellCanvas.html)**　·　[测试记录](docs/testing.md)　·　[版本说明](CHANGELOG.md)　·　[MIT 许可](LICENSE)
 
 ## 第一次使用
 
-1. 保存 **XytlxCellCanvas.html** 到任意文件夹，双击，用 Edge 或 Chrome 打开。若代码托管页面显示源码，请下载原始文件。普通使用无需安装工具、扩展或启动服务。
+1. 保存 **LXCellCanvas.html** 到任意文件夹，双击，用 Edge 或 Chrome 打开。若代码托管页面显示源码，请下载原始文件。普通使用无需安装工具、扩展或启动服务。
 2. 可以直接试用预览里的工作坊日程。换成自己的数据时，在表格软件中选中区域，按 **Ctrl + C**，回到本页按 **Ctrl + V**。Mac 用 ⌘。新表会替换预览，点「撤销」可退回一次。
 3. 核对预览，点 **复制到 Excalidraw**。在 Excalidraw 里单击画布空白处，按 **Ctrl + V**。单击空白处取消整组选中，双击文字改字。想整体移动时，请先框选整张表。
 
@@ -34,7 +34,7 @@
 
 ## 源码与验证
 
-[XytlxCellCanvas-Source.zip 对应的项目](.) 包含单文件成品、`src/`、打包脚本、测试及文档。使用 Node.js 20 或更新版本。构建和核心测试只用 Node.js 内置模块。
+[LXCellCanvas-Source.zip 对应的项目](.) 包含单文件成品、`src/`、打包脚本、测试及文档。使用 Node.js 20 或更新版本。构建和核心测试只用 Node.js 内置模块。
 
 ```sh
 node --test tests/core.test.mjs

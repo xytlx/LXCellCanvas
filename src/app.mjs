@@ -219,7 +219,7 @@ $('copy').onclick=async()=>{
 function downloadFile(content,ext,mime){
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([content],{type:mime}));
-  a.download='XytlxCellCanvas-'+new Date().toISOString().replace(/[-:.TZ]/g,'')+'.'+ext;
+  a.download='LXCellCanvas-'+new Date().toISOString().replace(/[-:.TZ]/g,'')+'.'+ext;
   a.click();
   setTimeout(()=>URL.revokeObjectURL(a.href),30000);
   notify('已请求下载，请在浏览器的下载列表查看 '+ext+' 文件。');
