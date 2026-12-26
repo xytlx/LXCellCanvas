@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-{{hash}}'; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
@@ -7,19 +7,19 @@
 <title>LXCellCanvas · 表格转白板</title>
 <style>{{styles}}</style>
 </head>
-<body>
+<body data-workspace="LXCellCanvas">
 <header><div class="top">
   <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
-    <rect width="44" height="44" rx="12" fill="#125b54"/>
+    <rect width="44" height="44" rx="12" fill="#5344a9"/>
     <path d="M9 14h26M14 14v18m16-18v18M10 30q12-20 24 0" stroke="white" stroke-width="3.3" stroke-linecap="round" fill="none"/>
-    <circle cx="31" cy="13.8" r="4.5" fill="#ffb367" stroke="#125b54" stroke-width="1.8"/>
+    <circle cx="31" cy="13.8" r="4.5" fill="#ffb860" stroke="#5344a9" stroke-width="1.8"/>
   </svg>
   <h1>LXCellCanvas</h1><span class="tagline">表格转白板</span>
   <div class="spacer"></div>
   <span class="local"><i data-icon="shield"></i>离线处理<span>，数据留在本机</span></span>
-  <button id="help" class="ghost"><i data-icon="help"></i>使用帮助</button>
+  <div class="lx-languages" role="group" aria-label="Language" ><button type="button" id="en" lang="en" aria-pressed="true">English</button><button type="button" id="zh" lang="zh-CN" aria-pressed="false">简体中文</button></div><button id="help" class="ghost"><i data-icon="help"></i>使用帮助</button>
 </div></header>
-<noscript>请用启用了 JavaScript 的 Edge 或 Chrome 打开这个文件。</noscript>
+<noscript>Open this file in Edge or Chrome with JavaScript enabled. 请用启用了 JavaScript 的 Edge 或 Chrome 打开这个文件。</noscript>
 <main>
   <aside>
     <section class="panel source">
@@ -76,7 +76,7 @@
       <button id="clear" class="ghost"><i data-icon="trash"></i>清空</button>
     </div>
     <section class="board" aria-label="白板">
-      <div id="canvas" tabindex="0" aria-label="可滚动的表格预览，按回车编辑第一个单元格">
+      <div id="canvas" role="region" tabindex="0" aria-label="可滚动的表格预览，按回车编辑第一个单元格">
         <div id="preview"></div>
         <div id="empty" hidden>从 Excel 或 WPS 复制表格<br>回到这里按 Ctrl + V，或点「试用示例」</div>
       </div>

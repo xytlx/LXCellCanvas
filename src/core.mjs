@@ -1,13 +1,14 @@
+import {lx} from './locale.js';
 // Grid coordinates are zero-based. A merged cell exists only at its top-left.
 const limits = { rows: 300, cols: 60, slots: 2000, chars: 200000, cell: 5000 };
 const clean = s => s.replace(/\r\n?/g, '\n').replace(/[\0-\x08\x0b\x0c\x0e-\x1f\ufffe\uffff]/g, '');
 function checkSize(rows, cols) {
   if (rows > limits.rows || cols > limits.cols || rows * cols > limits.slots)
-    throw Error('请分块复制，每次最多 300 行、60 列，共 2,000 格。');
+    throw Error(lx("Paste smaller groups of cells, up to 300 rows, 60 columns and 2,000 cells in total.","请分块复制，每次最多 300 行、60 列，共 2,000 格。"));
 }
 
 export function parseTSV(input) {
-  if (input.length > limits.chars) throw Error('文字超过 20 万字符，请分块复制。');
+  if (input.length > limits.chars) throw Error(lx("Too much text. Paste up to 200,000 characters at a time.","文字超过 20 万字符，请分块复制。"));
   const s = clean(input).replace(/^\uFEFF/, '');
   const rows = [];
   let row = [], i = 0;
@@ -46,22 +47,22 @@ export function grid(data) {
     for (const value of row) {
       while (taken[r][c]) c++;
       const {text,rs=1,cs=1} = typeof value === 'string' ? {text:value} : value;
-      if (![rs,cs].every(x => Number.isInteger(x) && x > 0)) throw Error('合并范围无效，请复制完整表格。');
-      if (r + rs > rows) throw Error('跨行合并不完整，请连同下方单元格一起复制。');
+      if (![rs,cs].every(x => Number.isInteger(x) && x > 0)) throw Error(lx("Invalid merge. Copy the full table.","合并范围无效，请复制完整表格。"));
+      if (r + rs > rows) throw Error(lx("Incomplete vertical merge. Include the lower cells.","跨行合并不完整，请连同下方单元格一起复制。"));
       cols = Math.max(cols,c+cs);
       checkSize(rows,cols);
       for (let y=r; y<r+rs; y++) for (let x=c; x<c+cs; x++) {
-        if (taken[y][x]) throw Error('合并区域重叠，请检查原表后重试。');
+        if (taken[y][x]) throw Error(lx("Overlapping merged cells. Check your source table.","合并区域重叠，请检查原表后重试。"));
         taken[y][x] = true;
       }
       chars += text.length;
       if (text.length > limits.cell || chars > limits.chars)
-        throw Error('文字太长，请分块复制。每格最多 5,000 字符，合计最多 20 万字符。');
+        throw Error(lx("Paste less text. Limit each cell to 5,000 characters and the table to 200,000.","文字太长，请分块复制。每格最多 5,000 字符，合计最多 20 万字符。"));
       cells.push({r,c,rs,cs,text:clean(text)});
       c += cs;
     }
   });
-  if (!cells.some(v=>v.text.trim())) throw Error('表格为空，请复制有文字或数字的单元格。');
+  if (!cells.some(v=>v.text.trim())) throw Error(lx("Copy cells that contain text or numbers.","表格为空，请复制有文字或数字的单元格。"));
   for (let r=0; r<rows; r++) for (let c=0; c<cols; c++) {
     if (!taken[r][c]) cells.push({r,c,rs:1,cs:1,text:''});
   }
@@ -72,6 +73,7 @@ export function grid(data) {
 
 // Each palette uses [header, subheader, alternate row, grid line, text, heading text].
 export const themes = {
+  lilac: ['#5645aa','#dcd5fa','#f5f3ff','#9b90c9','#322858','#ffffff'],
   sea:   ['#17655f','#cbe8df','#f0f8f5','#719c95','#173c39','#ffffff'],
   blue:  ['#34578a','#d9e7fa','#f2f6fc','#839bbd','#203658','#ffffff'],
   clay:  ['#994c33','#f8decb','#fdf5ef','#bb9281','#542e22','#ffffff'],
@@ -117,7 +119,7 @@ export function layout(table,opts,measure) {
     const lines=breakLines(v.text,w-2*padding,measure);
     const tw=Math.max(...lines.map(s=>measure(s||' ')));
     const th=font*lineHeight*lines.length;
-    if (tw > w-2*padding+0.01) throw Error('单个字符放不下，请加宽列或缩小字号。');
+    if (tw > w-2*padding+0.01) throw Error(lx("A character does not fit. Widen the column or reduce the font size.","单个字符放不下，请加宽列或缩小字号。"));
     const header=v.r<headers;
     const fill=header ? (v.r===0?head:sub) : (v.r-headers)%2 ? stripe : '#ffffff';
     return {...v,lines,tw,th,x:xs[v.c],width:w,fill,color:header&&!v.r?light:ink};
@@ -157,7 +159,7 @@ export function serialize(view, clipboard=false) {
       textAlign:view.align,verticalAlign:'top',containerId:null});
   }
   return clipboard ? {type:'excalidraw/clipboard',elements,files:{}} :
-    {type:'excalidraw',version:2,source:'https://excalidraw.com',elements,
+    {type:'excalidraw',version:2,source:'https://github.com/xytlx/LXCellCanvas',elements,
      appState:{viewBackgroundColor:'#ffffff',gridSize:null},files:{}};
 }
 

@@ -1,11 +1,13 @@
 {
   "name": "lxcellcanvas",
-  "version": "0.1.2",
+  "version": "0.2.0",
   "private": true,
-  "description": "Turn spreadsheet selections into editable Excalidraw elements offline",
+  "description": "Turn copied spreadsheet cells into editable whiteboard shapes.",
   "type": "module",
   "license": "MIT",
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "build": "node build.mjs",
     "test": "node --test tests/core.test.mjs",

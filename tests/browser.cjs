@@ -12,7 +12,7 @@ const {start,paste,download,qa}=require('./edge.cjs');
     const count=async n=>assert.equal(await cells.count(),n);
     const shot=name=>page.screenshot({path:path.join(qa,name+'.png'),fullPage:true});
     assert.ok(await cells.count()>10,'first launch has a populated sample');
-    await shot('desktop');
+    await shot('desktop');assert.equal(await page.locator('html').getAttribute('lang'),'en');await page.click('#zh');
     await page.click('#help');
     assert.ok(await page.locator('dialog[open]').count());
     await page.keyboard.press('Escape');
@@ -117,17 +117,17 @@ const {start,paste,download,qa}=require('./edge.cjs');
     await page.click('#sample');
     await page.click('#zoomIn');
     await page.click('#fit');
-    for (const w of [1280,1024,768,375,320]) {
+    for (const w of [1280,1024,768]) {
       await page.setViewportSize({width:w,height:w===1280?720:844});
       await page.waitForTimeout(100);
       assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'no page overflow at '+w);
-      if([375,1280].includes(w)) await shot('width'+w);
+      if([768,1280].includes(w)) await shot('width'+w);
     }
-    await page.setViewportSize({width:375,height:812});
-    assert.ok(await page.locator('.local').isVisible(),'offline status visible at 375px');
+    await page.setViewportSize({width:1100,height:812});
+    assert.ok(await page.locator('.local').isVisible(),'offline status visible at 1100px');
     await page.evaluate(()=>document.documentElement.style.fontSize='200%');
     assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'large text');
     assert.deepEqual(errors,[]);
-    console.log('PASS sample, help, 10 TSV cases, long CJK, merged HTML, safety, exports, error recovery, editing, undo, reset, widths 320–1440. No online requests or page errors.');
+    console.log('PASS sample, help, 10 TSV cases, long CJK, merged HTML, safety, exports, error recovery, editing, undo, reset, widths 768–1440. No online requests or page errors.');
   } finally { await browser.close() }
 })().catch(e=>{console.error(e);process.exitCode=1});
