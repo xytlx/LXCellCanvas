@@ -74,24 +74,24 @@ select,textarea {display:block;width:100%;background:white;color:var(--ink);bord
 #alignment button[aria-pressed=true] {background:#fff;border-color:#c8d9d4;color:var(--accent);border-radius:7px}
 article {display:flex;flex-direction:column;min-width:0;min-height:min(82vh,900px)}
 .bar {padding:15px 22px;gap:10px;flex-wrap:wrap}
-#source {font-size:.79rem;color:#885018;background:#fff2df;padding:3px 9px;border-radius:6px;font-weight:600}
+#source {font-size:.79rem;color:#2257c2;background:#eff4fd;padding:3px 9px;border-radius:6px;font-weight:600}
 #source.real {color:var(--accent);background:var(--mint)}
 #stats,.below {color:var(--muted);font-size:.87rem}
-#clear:hover {background:#fff4f1;color:#a83520}
+#clear:hover {background:#f3f7fb;color:#7c2cd7}
 .board {position:relative;flex:1;min-height:300px;background:radial-gradient(#d4deda .95px,transparent 1px) center / 18px 18px,#f8faf9;border-block:1px solid var(--stroke)}
 #canvas {display:flex;position:absolute;inset:0 0 55px;overflow:auto;padding:24px;outline-offset:-4px}
 #preview {margin:auto;flex:none}
 #preview:empty {display:none}
 #preview svg {display:block;width:100%;height:auto;user-select:none}
 #preview g {cursor:pointer}
-#preview g:hover rect {stroke:#dd7424;stroke-width:2}
+#preview g:hover rect {stroke:#628fe7;stroke-width:2}
 #empty {margin:auto;text-align:center;color:var(--muted);line-height:2}
 .tools {position:absolute;bottom:14px;right:18px;gap:2px;border-radius:10px;padding:3px;background:white;border:1px solid var(--stroke)}
 .tools button {border:0;font-size:.84rem;min-height:32px;padding:6px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
 #fit {width:56px}
 #expand {border-left:1px solid var(--stroke);border-radius:0}
 #notice {position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:94%;width:max-content;font-size:.89rem;padding:10px 18px;background:#173f3a;color:white;border-radius:10px;overflow-wrap:anywhere}
-#notice.error {background:#963910}
+#notice.error {background:#154ec0}
 .below {justify-content:space-between;padding:7px 24px;gap:8px;flex-wrap:wrap}
 .actions {gap:12px;padding:18px 24px 21px;border-top:1px solid var(--stroke);flex-wrap:wrap}
 .actions button {min-height:48px;font-size:.95rem}

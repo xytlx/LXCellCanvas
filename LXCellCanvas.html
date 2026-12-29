@@ -25,7 +25,7 @@ SOFTWARE.
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-h4fch2yYZ6QjpJo+bOPtE2TK3V7tfmPbvPUT2GB3EG8='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-h4fch2yYZ6QjpJo+bOPtE2TK3V7tfmPbvPUT2GB3EG8=' 'sha256-QJ4JCc0dG5TESQrGHmW0mIwvRJ70x8dfU6APNFRlg/s='; base-uri 'none'; form-action 'none'; object-src 'none'; connect-src 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LXCellCanvas · 表格转白板</title>
 <style>:root {
@@ -104,24 +104,24 @@ select,textarea {display:block;width:100%;background:white;color:var(--ink);bord
 #alignment button[aria-pressed=true] {background:#fff;border-color:#c8d9d4;color:var(--accent);border-radius:7px}
 article {display:flex;flex-direction:column;min-width:0;min-height:min(82vh,900px)}
 .bar {padding:15px 22px;gap:10px;flex-wrap:wrap}
-#source {font-size:.79rem;color:#885018;background:#fff2df;padding:3px 9px;border-radius:6px;font-weight:600}
+#source {font-size:.79rem;color:#2257c2;background:#eff4fd;padding:3px 9px;border-radius:6px;font-weight:600}
 #source.real {color:var(--accent);background:var(--mint)}
 #stats,.below {color:var(--muted);font-size:.87rem}
-#clear:hover {background:#fff4f1;color:#a83520}
+#clear:hover {background:#f3f7fb;color:#7c2cd7}
 .board {position:relative;flex:1;min-height:300px;background:radial-gradient(#d4deda .95px,transparent 1px) center / 18px 18px,#f8faf9;border-block:1px solid var(--stroke)}
 #canvas {display:flex;position:absolute;inset:0 0 55px;overflow:auto;padding:24px;outline-offset:-4px}
 #preview {margin:auto;flex:none}
 #preview:empty {display:none}
 #preview svg {display:block;width:100%;height:auto;user-select:none}
 #preview g {cursor:pointer}
-#preview g:hover rect {stroke:#dd7424;stroke-width:2}
+#preview g:hover rect {stroke:#628fe7;stroke-width:2}
 #empty {margin:auto;text-align:center;color:var(--muted);line-height:2}
 .tools {position:absolute;bottom:14px;right:18px;gap:2px;border-radius:10px;padding:3px;background:white;border:1px solid var(--stroke)}
 .tools button {border:0;font-size:.84rem;min-height:32px;padding:6px 9px;border-radius:7px;font-variant-numeric:tabular-nums}
 #fit {width:56px}
 #expand {border-left:1px solid var(--stroke);border-radius:0}
 #notice {position:absolute;left:50%;top:14px;transform:translateX(-50%);max-width:94%;width:max-content;font-size:.89rem;padding:10px 18px;background:#173f3a;color:white;border-radius:10px;overflow-wrap:anywhere}
-#notice.error {background:#963910}
+#notice.error {background:#154ec0}
 .below {justify-content:space-between;padding:7px 24px;gap:8px;flex-wrap:wrap}
 .actions {gap:12px;padding:18px 24px 21px;border-top:1px solid var(--stroke);flex-wrap:wrap}
 .actions button {min-height:48px;font-size:.95rem}
@@ -245,7 +245,7 @@ button.primary:hover:not(:disabled){background:var(--hover);color:white}
   <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
     <rect width="44" height="44" rx="12" fill="#5344a9"/>
     <path d="M9 14h26M14 14v18m16-18v18M10 30q12-20 24 0" stroke="white" stroke-width="3.3" stroke-linecap="round" fill="none"/>
-    <circle cx="31" cy="13.8" r="4.5" fill="#ffb860" stroke="#5344a9" stroke-width="1.8"/>
+    <circle cx="31" cy="13.8" r="4.5" fill="#aec6f7" stroke="#5344a9" stroke-width="1.8"/>
   </svg>
   <h1>LXCellCanvas</h1><span class="tagline">表格转白板</span>
   <div class="spacer"></div>
@@ -332,7 +332,7 @@ button.primary:hover:not(:disabled){background:var(--hover);color:white}
     </div>
   </article>
 </main>
-<footer><span>LXCellCanvas &nbsp; v0.2.0 · MIT</span><span>仅转换显示值，不计算公式</span></footer>
+<footer><span>LXCellCanvas &nbsp; v0.2.1 · MIT</span><span>仅转换显示值，不计算公式</span></footer>
 <dialog id="guide" aria-labelledby="helpTitle">
   <h2 id="helpTitle">把表格带到 Excalidraw</h2>
   <ol>
@@ -949,5 +949,109 @@ lxInstall(()=>{
 });
 setup();
 </script>
+<style>
+:where(a,button,input,select,textarea,summary,[tabindex],[contenteditable]):focus-visible{
+ outline:3px solid #2256ca!important;outline-offset:2px!important;box-shadow:0 0 0 3px #fff,0 0 0 6px #fff!important
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::after,*::before{scroll-behavior:auto!important;transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+dialog[data-lx-find][open]{display:block!important;position:fixed!important;inset:0!important;margin:auto!important;width:min(440px,90vw)!important;height:fit-content!important;max-height:88vh!important;box-sizing:border-box!important;padding:22px!important;border:1px solid #aac4ee!important;border-radius:18px!important;background:#fff!important;color:#142849!important;box-shadow:0 18px 68px #09163240!important;text-align:left!important;font:16px/1.5 system-ui,sans-serif!important;overflow:auto!important}
+dialog[data-lx-find]::backdrop{background:#07172b80!important}
+dialog[data-lx-find] strong{font-size:19px;color:#142849!important}
+dialog[data-lx-find] :is(input,button,small,div){position:static!important;max-width:none!important;min-width:0!important;box-sizing:border-box!important;letter-spacing:normal!important;text-transform:none!important;font:15px/1.4 system-ui,sans-serif!important;text-align:left!important;color:#142849!important}
+dialog[data-lx-find] input,dialog[data-lx-find] button{height:auto!important;background:#f1f6fd!important;margin:0!important;padding:8px 12px!important;min-height:36px!important;border-radius:8px!important;border:1px solid transparent!important;white-space:normal!important;overflow-wrap:anywhere!important;cursor:pointer!important}
+dialog[data-lx-find]>button{float:right!important;width:auto!important}
+dialog[data-lx-find] input{display:block!important;width:100%!important;margin:18px 0 10px!important;border-color:#6982ad!important;background:#fff!important;cursor:text!important}
+dialog[data-lx-find] input::placeholder{color:#4a6386!important}
+dialog[data-lx-find] div{display:block!important;max-height:38vh!important;margin:6px -6px!important;padding:6px!important;overflow:auto!important}
+dialog[data-lx-find] button[data-target]{display:block!important;width:100%!important;margin-bottom:6px!important}
+dialog[data-lx-find] button:is(:hover,:focus-visible){background:#173f8a!important;color:#fff!important}
+dialog[data-lx-find] small{display:block!important;font-size:13px!important;color:#455b7c!important}
+@media(forced-colors:active){:focus-visible{outline-color:Highlight!important}}
+</style><script>(function installControlFinder(){
+  const keys = 'button,a[href],input:not([type=hidden]),select,textarea,summary,[contenteditable=true],[tabindex],[role=button]';
+  let dlg;
+  function open(){
+    if(dlg || document.querySelector('dialog[open],[aria-modal="true"]:not([hidden])'))return;
+    const zh = document.documentElement.lang.toLowerCase().startsWith('zh');
+    const previous = document.activeElement;
+    const items=[];
+    for(const el of document.querySelectorAll(keys)){
+      if(el.tabIndex<0 || el.matches(':disabled,[aria-disabled=true]') || el.closest('[hidden],[inert],[aria-hidden=true]') || !el.getClientRects().length || getComputedStyle(el).visibility!=='visible')continue;
+      const label = el.getAttribute('aria-label') || el.labels?.[0]?.textContent || el.title ||
+        el.getAttribute('placeholder') || (el.matches('button,a,summary,[role=button]') ? el.textContent : '') || el.name || el.id;
+      if(!label)continue;
+      const text=label.trim().replace(/\s+/g,' ').slice(0,112);
+      if(text)items.push({el,text});
+    }
+    dlg=document.createElement('dialog');
+    dlg.setAttribute('data-lx-find','');
+    const heading=zh?'查找操作':'Find a control';
+    dlg.setAttribute('aria-label',heading);
+    function child(type,text,parent=dlg){
+      const e=document.createElement(type);
+      if(text)e.textContent=text;
+      parent.append(e);return e;
+    }
+    child('strong',heading);
+    const close=child('button',zh?'关闭':'Close');
+    close.type='button';
+    close.addEventListener('click',dismiss);
+    const input=child('input');
+    input.setAttribute('aria-label',heading);
+    input.autocomplete='off'; input.spellcheck=false;
+    input.placeholder=zh?'输入按钮或输入框名称':'Search buttons and fields';
+    const info=child('small');
+    info.setAttribute('role','status');
+    const list=child('div');
+    const hint=child('small',zh?'回车只移动焦点，Esc 返回。':'Enter moves focus only. Esc returns.');
+    const box=dlg;
+    for(const type of ['click','input','change','keyup'])box.addEventListener(type,e=>e.stopPropagation());
+    function dismiss(){
+      if(!box.open)return;
+      box.close();box.remove();dlg=null;
+      if(previous?.isConnected)previous.focus({preventScroll:true});
+    }
+    function go(el){
+      if(!el?.isConnected)return;
+      dismiss();
+      el.focus({preventScroll:true});
+      el.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
+    function render(){
+      list.replaceChildren();
+      const terms=input.value.toLowerCase().split(/\s+/).filter(Boolean);
+      const matches=items.filter(row=>terms.every(t=>row.text.toLowerCase().includes(t)));
+      info.textContent=matches.length?(zh?matches.length+' 个匹配项':matches.length+' matches'):(zh?'没有匹配项，试试更短的词。':'No match. Try a shorter term.');
+      for(const row of matches){
+        const b=child('button',row.text,list);
+        b.type='button';b.setAttribute('data-target','');
+        b.addEventListener('click',()=>go(row.el));
+      }
+    }
+    input.addEventListener('input',render);
+    box.addEventListener('keydown',event=>{
+      if(event.isComposing)return;
+      event.stopPropagation();
+      if(event.key==='Escape'){event.preventDefault();dismiss();return;}
+      if(event.key==='Enter'&&event.target===input){event.preventDefault();list.firstElementChild?.click();return;}
+      if(event.key==='ArrowDown'||event.key==='ArrowUp'){
+        event.preventDefault();
+        const down=event.key==='ArrowDown';
+        const next=event.target===input?(down?list.firstElementChild:list.lastElementChild):(down?event.target.nextElementSibling:event.target.previousElementSibling);
+        (next?.matches('button[data-target]')?next:input).focus();
+      }
+    },true);
+    box.addEventListener('cancel',event=>{event.preventDefault();dismiss();});
+    box.addEventListener('close',()=>{if(dlg===box){box.remove();dlg=null;}},{once:true});
+    document.body.append(box);render();box.showModal();input.focus();
+  }
+  window.addEventListener('keydown',e=>{
+    if(e.altKey && !e.ctrlKey && !e.metaKey && !e.shiftKey && !e.repeat && !e.isComposing && (e.code==='Slash'||e.key==='/')){
+      e.preventDefault();e.stopImmediatePropagation();open();
+    }
+  },true);
+})();</script>
 </body>
 </html>
